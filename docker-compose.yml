@@ -1,0 +1,31 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres_practica
+
+    restart: always
+
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: escuela
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  bun_app:
+    build: .
+    container_name: mi-microservicio-bun
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
